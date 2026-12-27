@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Outfit } from "next/font/google";
 import MapaCampus from "./MapaCampus";
 import VLibras from "./VLibras";
+import Exportacao from "./Exportacao";
 
 const fonte = Outfit({ subsets: ["latin"] });
 
@@ -48,6 +49,8 @@ const textos: Record<string, [string, string]> = {
   "Temperatura em": ["Temperature unit", "Unidad de temperatura"], "Velocidade do vento": ["Wind speed unit", "Unidad de velocidad del viento"],
   "Precipitação": ["Precipitation", "Precipitación"], "Acessibilidade": ["Accessibility", "Accesibilidad"], "Ativar VLibras": ["Enable VLibras", "Activar VLibras"],
   "Créditos e equipe desenvolvedora": ["Credits and development team", "Créditos y equipo de desarrollo"], "Desenvolvimento": ["Development", "Desarrollo"],
+  "Período": ["Period", "Período"], "Sensores": ["Sensors", "Sensores"], "Baixar arquivo": ["Download file", "Descargar archivo"],
+  "Os arquivos contêm dados de exemplo.": ["Files contain sample data.", "Los archivos contienen datos de ejemplo."],
   "Emergência": ["Emergency", "Emergencia"], "Desenvolvido por": ["Developed by", "Desarrollado por"],
 };
 const escuro = `
@@ -282,7 +285,15 @@ export default function Home() {
             </section>
           </div>
         )}
-        {!comMapa && !["Alertas meteorológicos", "Configurações"].includes(pagina) && (
+        {pagina === "Exportação de dados" && (
+          <Exportacao t={t} colunas={ids.map((id) => ({
+            id,
+            nome: id === "vento" ? "Vento" : sensores[id].nome,
+            unidade: un(id),
+            valores: serie(id).map((v) => (id === "temp" && pref.temp === "F" ? v * 1.8 + 32 : id === "vento" && pref.vento === "km/h" ? v * 3.6 : v)),
+          }))} />
+        )}
+        {!comMapa && !["Alertas meteorológicos", "Configurações", "Exportação de dados"].includes(pagina) && (
           <p className={`${vidro} p-8`}>{t("Esta área ainda está em construção.")}</p>
         )}
 
